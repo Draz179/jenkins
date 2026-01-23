@@ -1,11 +1,11 @@
-from flask import Flask
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
-app = Flask(__name__)
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/plain")
+        self.end_headers()
+        self.wfile.write(b"Hello World from Python CI/CD")
 
-@app.route("/")
-def hello():
-    return "Hello World from Python + Jenkins Pipeline!"
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=3000)
-
+server = HTTPServer(("0.0.0.0", 3000), Handler)
+server.serve_forever()
